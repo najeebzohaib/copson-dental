@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- Required Meta Tags Always Come First -->
@@ -24,8 +24,29 @@
     .hero-section-dark .text-primary { color: #00d2dd !important; }
     header#header { background-color: var(--bs-dark) !important; box-shadow: none; }
     .navbar-brand, .nav-link { color: white !important; }
-    .nav-link:hover { color: var(--bs-primary) !important; }
-    .nav-link.active { color: var(--bs-primary) !important; }
+    .nav-link:hover { color: var(--bs-primary) !important; background-color: transparent !important; }
+    .navbar .nav-pills .nav-link:focus,
+    .navbar .nav-pills .nav-link:hover,
+    .navbar .nav-pills .nav-item:hover > .nav-link {
+      background-color: transparent !important;
+      color: var(--bs-primary) !important;
+    }
+    .nav-link.active,
+    .nav-pills .nav-link.active,
+    .navbar .nav-pills .nav-link.active {
+      color: var(--bs-primary) !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep logo + menu on a single row at lg+ */
+    @media (min-width: 992px) {
+      #header .navbar-nav-wrap { flex-wrap: nowrap !important; }
+      #header .navbar-collapse { flex-basis: auto !important; }
+      #header .navbar-brand-logo { max-width: 8rem; }
+      #header .navbar .nav-pills .nav-link,
+      #header .navbar-nav .nav-link { padding: 0.5rem 0.55rem !important; white-space: nowrap; }
+    }
     .navbar-toggler { border-color: rgba(255,255,255,0.5); }
     .navbar-toggler-default i, .navbar-toggler-toggled i { color: white !important; }
     footer.bg-dark { background-color: var(--bs-dark) !important; }
@@ -78,6 +99,9 @@
                 <a class="nav-link" href="./gallery.html">Gallery</a>
               </li>
               <li class="nav-item">
+                <a class="nav-link" href="./cbct-referral.html">Radiology</a>
+              </li>
+              <li class="nav-item">
                 <a class="nav-link active" href="./contact-us.html" aria-current="page" >Contact Us</a>
               </li>
             </ul>
@@ -111,15 +135,45 @@
         <div class="col-lg-8">
            <!-- Back Button -->
            <a href="./contact-us.html" class="btn btn-ghost-secondary btn-sm mb-4"><i class="bi-arrow-left me-1"></i> Back to Options</a>
-           <h4>Please fill in your details to register your interest as a private patient.</h4>
-           <div class="card shadow-sm border-0" data-aos="fade-up">
+           <h4 id="private-intro">Please fill in your details to register your interest as a private patient.</h4>
+
+           <!-- Success panel (hidden until a registration is sent). Does not auto-dismiss. -->
+           <div id="private-success" class="card shadow-sm border-0 mb-4" style="display:none; background-color:#e8f6ee;" role="status" aria-live="polite">
+             <div class="card-body p-4 p-md-5 text-center">
+               <div class="mb-3" style="font-size:3rem; line-height:1; color:#198754;">
+                 <i class="bi-check-circle-fill"></i>
+               </div>
+               <h2 class="h3 mb-3" style="color:#146c43;">Registration sent successfully</h2>
+               <p class="mb-2 fs-5" style="color:#146c43;">
+                 Thank you. Your private registration has been delivered securely to the practice at
+                 <a href="mailto:private@copsondental.co.uk" class="fw-semibold">private@copsondental.co.uk</a>.
+               </p>
+               <p class="mb-4 text-body">
+                 We will be in touch using the contact details you provided. You can now close this page.
+               </p>
+               <div class="d-flex flex-wrap gap-2 justify-content-center">
+                 <button type="button" id="privateSubmitAnother" class="btn btn-primary btn-lg">
+                   <i class="bi-plus-circle me-1"></i> Submit another registration
+                 </button>
+                 <a href="./index.html" class="btn btn-outline-secondary btn-lg">
+                   <i class="bi-house-door me-1"></i> Back to home
+                 </a>
+               </div>
+             </div>
+           </div>
+
+           <div id="private-form-card" class="card shadow-sm border-0" data-aos="fade-up">
              <div class="card-body p-4 p-md-5">
-               
-               <!-- 
-                  IMPORTANT: Replace YOUR_NEW_PRIVATE_FORMSPREE_ID with the ID of your NEW Private form
-                -->
-               <form id="private-form" action="https://formspree.io/f/mlgezdyv" method="POST">
+
+               <form id="private-form" action="https://copsondental.co.uk/send-registration.php" method="POST">
                  <input type="hidden" name="type" value="Private Registration">
+                 <input type="hidden" name="_form_rendered_at" id="_form_rendered_at" value="">
+
+                 <!-- Honeypot: hidden from users; bots fill it. Do not remove. -->
+                 <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden;">
+                   <label for="website_url">Website (leave blank)</label>
+                   <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                 </div>
                  
                  <div class="row g-4">
                    <!-- Title -->
@@ -270,8 +324,51 @@
       AOS.init({ duration: 800, once: true });
 
       // AJAX Form Submission
-      var form = document.getElementById("private-form");
-      var status = document.getElementById("form-status");
+      var form          = document.getElementById("private-form");
+      var status        = document.getElementById("form-status");
+      var formCard      = document.getElementById("private-form-card");
+      var intro         = document.getElementById("private-intro");
+      var successPanel  = document.getElementById("private-success");
+      var submitAnother = document.getElementById("privateSubmitAnother");
+
+      // Pin the form action to the current page's own host over HTTPS. This
+      // guarantees same-origin (no CORS) and no scheme redirect (no POST->GET
+      // demotion) regardless of whether the visitor landed on www/non-www/http.
+      try {
+        if (form && window.location && window.location.host) {
+          form.action = 'https://' + window.location.host + '/send-registration.php';
+        }
+      } catch (e) { /* no-op */ }
+
+      // Stamp render time so the server can reject sub-3-second bot submissions.
+      try {
+        var stamp = document.getElementById('_form_rendered_at');
+        if (stamp) stamp.value = String(Date.now());
+      } catch (e) { /* no-op */ }
+
+      function showSuccessPanel() {
+        if (formCard)     formCard.style.display = 'none';
+        if (intro)        intro.style.display = 'none';
+        if (successPanel) successPanel.style.display = '';
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+
+      function restoreFormPanel() {
+        if (successPanel) successPanel.style.display = 'none';
+        if (intro)        intro.style.display = '';
+        if (formCard)     formCard.style.display = '';
+        if (status)       status.innerHTML = '';
+        if (form) form.reset();
+        try {
+          var s = document.getElementById('_form_rendered_at');
+          if (s) s.value = String(Date.now());
+        } catch (e) { /* no-op */ }
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+
+      if (submitAnother) {
+        submitAnother.addEventListener('click', restoreFormPanel);
+      }
 
       if (form) {
         form.addEventListener("submit", function(e) {
@@ -331,16 +428,23 @@
           if (submitButton) submitButton.disabled = true;
           fetch(action, { method: "POST", body: data, headers: { 'Accept': 'application/json' } }).then(response => {
             if (response.ok) {
-              status.innerHTML = '<div class="alert alert-soft-success">Registration sent successfully!</div>';
-              form.reset();
+              status.innerHTML = '';
+              showSuccessPanel();
               if (submitButton) submitButton.disabled = false;
-            } else {
-              response.json().then(data => {
-                if (Object.hasOwn(data, 'errors')) { status.innerHTML = '<div class="alert alert-soft-danger">' + data["errors"].map(error => error["message"]).join(", ") + '</div>'; } else { status.innerHTML = '<div class="alert alert-soft-danger">Oops! There was a problem.</div>'; }
-                if (submitButton) submitButton.disabled = false;
-              })
+              return;
             }
-          }).catch(error => { status.innerHTML = '<div class="alert alert-soft-danger">Network error.</div>'; if (submitButton) submitButton.disabled = false; });
+            return response.json().then(data => {
+              if (data && Object.hasOwn(data, 'errors')) {
+                status.innerHTML = '<div class="alert alert-soft-danger">' + data["errors"].map(error => error["message"]).join(", ") + '</div>';
+              } else {
+                status.innerHTML = '<div class="alert alert-soft-danger">Oops! There was a problem (HTTP ' + response.status + ').</div>';
+              }
+              if (submitButton) submitButton.disabled = false;
+            }).catch(() => {
+              status.innerHTML = '<div class="alert alert-soft-danger">Server returned an unexpected response (HTTP ' + response.status + '). Please try again or call us on 0161 434 9129.</div>';
+              if (submitButton) submitButton.disabled = false;
+            });
+          }).catch(error => { status.innerHTML = '<div class="alert alert-soft-danger">Network error. Please check your connection and try again.</div>'; if (submitButton) submitButton.disabled = false; });
         });
       }
     })()

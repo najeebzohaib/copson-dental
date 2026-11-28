@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# Copson Street Dental — root .htaccess
+# Hardening for cbct-referral.html + send-cbct.php
+# ---------------------------------------------------------------------------
+
+# 1. Force HTTPS -------------------------------------------------------------
+# Use 308 (Permanent Redirect, method-preserving) so POST stays POST when
+# redirected — a 301 here would silently demote form submissions to GET and
+# the server-side method guard would then reject them.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=308,L]
+</IfModule>
+
+# 2. Security headers --------------------------------------------------------
+<IfModule mod_headers.c>
+    # Only allow the site itself to iframe its pages.
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Stop browsers sniffing types they shouldn't.
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Don't leak the full URL in outbound referrer headers.
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Lock down browser feature access we don't use.
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+
+    # Tell browsers to stick with HTTPS for 12 months (only safe once HTTPS is
+    # fully working for every page; IONOS SSL is already assigned, so this is
+    # on from the start). includeSubDomains is OFF until confirmed every
+    # subdomain also has SSL.
+    Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# 3. Block access to the private backend directory --------------------------
+RedirectMatch 404 ^/_cbct(/.*)?$
+
+# 4. Block access to source control / editor leftovers ----------------------
+<FilesMatch "^\.(git|env|htaccess|htpasswd)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+RedirectMatch 404 ^/\.git(/.*)?$
+
+# 5. Hide PHP version from Server / X-Powered-By ---------------------------
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+</IfModule>
+ServerSignature Off

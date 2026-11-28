@@ -1,0 +1,12 @@
+# Private configuration — never commit the real file, only the .example
+_cbct/config.php
+
+# Runtime data written by send-cbct.php
+_cbct/rate-limit.json
+_cbct/logs/
+
+# Bundled PHPMailer — downloaded during deploy, not kept in source control
+_cbct/PHPMailer/
+
+# Claude Code local settings
+.claude/

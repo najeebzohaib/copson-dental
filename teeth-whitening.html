@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- Required Meta Tags Always Come First -->
@@ -58,8 +58,29 @@
         box-shadow: none; 
     }
     .navbar-brand, .nav-link { color: white !important; }
-    .nav-link:hover { color: var(--bs-primary) !important; }
-    .nav-link.active { color: var(--bs-primary) !important; }
+    .nav-link:hover { color: var(--bs-primary) !important; background-color: transparent !important; }
+    .navbar .nav-pills .nav-link:focus,
+    .navbar .nav-pills .nav-link:hover,
+    .navbar .nav-pills .nav-item:hover > .nav-link {
+      background-color: transparent !important;
+      color: var(--bs-primary) !important;
+    }
+    .nav-link.active,
+    .nav-pills .nav-link.active,
+    .navbar .nav-pills .nav-link.active {
+      color: var(--bs-primary) !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep logo + menu on a single row at lg+ */
+    @media (min-width: 992px) {
+      #header .navbar-nav-wrap { flex-wrap: nowrap !important; }
+      #header .navbar-collapse { flex-basis: auto !important; }
+      #header .navbar-brand-logo { max-width: 8rem; }
+      #header .navbar .nav-pills .nav-link,
+      #header .navbar-nav .nav-link { padding: 0.5rem 0.55rem !important; white-space: nowrap; }
+    }
 
     /* Navbar Toggler White */
     .navbar-toggler { border-color: rgba(255,255,255,0.5); }
@@ -146,6 +167,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="./gallery.html">Gallery</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./cbct-referral.html">Radiology</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="./contact-us.html" >Contact Us</a>
@@ -251,7 +275,7 @@
 
           <div class="mb-5" data-aos="fade-up">
             <h3 class="mb-3">What Does Tooth Whitening Involve?</h3>
-            <p>Professional bleaching is the most common method of tooth whitening. Your dental team will be able to tell you if you are suitable for the treatment, and will supervise it. The ‘active ingredient' used in the teeth whitening product is usually hydrogen peroxide or carbamide peroxide. As the active ingredient is broken down, oxygen gets into the enamel on the teeth and the tooth colour is made lighter.</p>
+            <p>Professional bleaching is the most common method of tooth whitening. Your dental team will be able to tell you if you are suitable for the treatment, and will supervise it. The â€˜active ingredient' used in the teeth whitening product is usually hydrogen peroxide or carbamide peroxide. As the active ingredient is broken down, oxygen gets into the enamel on the teeth and the tooth colour is made lighter.</p>
           </div>
           
           <!-- Boutique Whitening Section -->

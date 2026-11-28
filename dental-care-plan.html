@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- Required Meta Tags Always Come First -->
@@ -58,8 +58,29 @@
         box-shadow: none; 
     }
     .navbar-brand, .nav-link { color: white !important; }
-    .nav-link:hover { color: var(--bs-primary) !important; }
-    .nav-link.active { color: var(--bs-primary) !important; }
+    .nav-link:hover { color: var(--bs-primary) !important; background-color: transparent !important; }
+    .navbar .nav-pills .nav-link:focus,
+    .navbar .nav-pills .nav-link:hover,
+    .navbar .nav-pills .nav-item:hover > .nav-link {
+      background-color: transparent !important;
+      color: var(--bs-primary) !important;
+    }
+    .nav-link.active,
+    .nav-pills .nav-link.active,
+    .navbar .nav-pills .nav-link.active {
+      color: var(--bs-primary) !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep logo + menu on a single row at lg+ */
+    @media (min-width: 992px) {
+      #header .navbar-nav-wrap { flex-wrap: nowrap !important; }
+      #header .navbar-collapse { flex-basis: auto !important; }
+      #header .navbar-brand-logo { max-width: 8rem; }
+      #header .navbar .nav-pills .nav-link,
+      #header .navbar-nav .nav-link { padding: 0.5rem 0.55rem !important; white-space: nowrap; }
+    }
 
     /* Navbar Toggler White */
     .navbar-toggler { border-color: rgba(255,255,255,0.5); }
@@ -138,6 +159,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="./gallery.html">Gallery</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./cbct-referral.html">Radiology</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="./contact-us.html">Contact Us</a>
@@ -278,7 +302,7 @@
                     <!-- New Footer for Monthly Cost - Solves visibility issue -->
                     <div class="card-footer bg-primary text-white text-center py-4 border-0">
                         <h4 class="text-white mb-1">Monthly Cost****</h4>
-                        <div class="display-4 fw-bold">£15.76</div>
+                        <div class="display-4 fw-bold">Â£15.76</div>
                     </div>
                 </div>
             </div>
@@ -370,7 +394,7 @@
             <p>*The Worldwide Dental Emergency Assistance Scheme is a scheme established to offer support and assistance to dental plan patients who request treatment following a dental trauma and/or dental emergency or oral cancer. The Scheme responds to requests for assistance on a wholly discretionary basis. This means that, whilst the Scheme aims to provide benefits in most cases, it has no obligation to provide any benefit unless it first decides (in its sole and absolute discretion) that it should provide a benefit. There are some circumstances in which the Scheme is not designed to help and these are explained in more detail in the Scheme Handbook. Each request will be looked at individually to assess the request for benefit. Certain restrictions and limitations may apply in the event that the request is accepted and it is possible that the Scheme will decide to provide no benefit.</p>
             <p>**Exclusions apply.</p>
             <p>*** The provision of routine examinations and hygiene visits is subject to receipt of the required consecutive monthly payments.</p>
-            <p>**** An initial administration fee of £9.50 will be collected with your first payment only.</p>
+            <p>**** An initial administration fee of Â£9.50 will be collected with your first payment only.</p>
         </div>
     </div>
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- Required Meta Tags Always Come First -->
@@ -58,8 +58,29 @@
         box-shadow: none; 
     }
     .navbar-brand, .nav-link { color: white !important; }
-    .nav-link:hover { color: var(--bs-primary) !important; }
-    .nav-link.active { color: var(--bs-primary) !important; }
+    .nav-link:hover { color: var(--bs-primary) !important; background-color: transparent !important; }
+    .navbar .nav-pills .nav-link:focus,
+    .navbar .nav-pills .nav-link:hover,
+    .navbar .nav-pills .nav-item:hover > .nav-link {
+      background-color: transparent !important;
+      color: var(--bs-primary) !important;
+    }
+    .nav-link.active,
+    .nav-pills .nav-link.active,
+    .navbar .nav-pills .nav-link.active {
+      color: var(--bs-primary) !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep logo + menu on a single row at lg+ */
+    @media (min-width: 992px) {
+      #header .navbar-nav-wrap { flex-wrap: nowrap !important; }
+      #header .navbar-collapse { flex-basis: auto !important; }
+      #header .navbar-brand-logo { max-width: 8rem; }
+      #header .navbar .nav-pills .nav-link,
+      #header .navbar-nav .nav-link { padding: 0.5rem 0.55rem !important; white-space: nowrap; }
+    }
 
     /* Navbar Toggler White */
     .navbar-toggler { border-color: rgba(255,255,255,0.5); }
@@ -141,6 +162,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="./gallery.html">Gallery</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./cbct-referral.html">Radiology</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="./contact-us.html" >Contact Us</a>
@@ -315,7 +339,7 @@
                 </div>
                 <div class="flex-grow-1 ms-3">
                   <h5>Immediate Results</h5>
-                  <p>The benefits aren’t just long-term. Patients can witness a distinctively brighter and healthier smile immediately after a single session.</p>
+                  <p>The benefits arenâ€™t just long-term. Patients can witness a distinctively brighter and healthier smile immediately after a single session.</p>
                 </div>
               </li>
               <!-- End Benefit Item -->

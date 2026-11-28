@@ -41,6 +41,25 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header('Cache-Control: no-store');
 
+// Fatal-error catcher: if PHP dies with a parse/fatal/compile error before any
+// respond() call, log the real cause server-side and return a generic JSON 500
+// so the visitor never sees internal paths or error details.
+register_shutdown_function(function () {
+    $e = error_get_last();
+    if (!$e) return;
+    $fatal_types = [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR, E_RECOVERABLE_ERROR];
+    if (!in_array($e['type'], $fatal_types, true)) return;
+    $summary = sprintf('%s in %s:%d', $e['message'], $e['file'], $e['line']);
+    if (function_exists('log_line')) {
+        log_line('FATAL ' . str_replace(["\r", "\n"], ' ', $summary));
+    }
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+    }
+    echo json_encode(['errors' => [['message' => 'Sorry, there was a problem submitting this registration. Please try again or call us on 0161 434 9129.']]]);
+});
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------

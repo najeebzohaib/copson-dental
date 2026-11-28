@@ -1,0 +1,21 @@
+# Block all HTTP access to this private backend directory.
+# Only PHP code (via require) should read these files.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+# Belt-and-braces: even if a server misconfig ever reinstated access, deny
+# direct execution of these specific types as a plain-text leak.
+<FilesMatch "\.(php|json|log|example|ini|conf)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

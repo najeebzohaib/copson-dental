@@ -1,0 +1,858 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Title -->
+  <title>OPG &amp; CBCT Referral | Copson Street Dental Practice</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS Implementing Plugins -->
+  <link rel="stylesheet" href="./assets/vendor/bootstrap-icons/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.css">
+
+  <!-- CSS Unify Template -->
+  <link rel="stylesheet" href="./assets/css/theme.min.css">
+
+  <!-- AOS (Animate on Scroll) CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+  <!-- CUSTOM BRANDING CSS -->
+  <style>
+    :root {
+      --bs-primary: #009da6;
+      --bs-dark: #1a2530;
+    }
+
+    .text-primary { color: var(--bs-primary) !important; }
+    .bg-primary { background-color: var(--bs-primary) !important; }
+    .btn-primary { background-color: var(--bs-primary); border-color: var(--bs-primary); }
+    .btn-primary:hover { background-color: #00858d; border-color: #00858d; }
+
+    .hero-section-dark { background-color: var(--bs-dark); color: white !important; }
+    .hero-section-dark .text-body { color: #e0e0e0 !important; }
+    .hero-section-dark .text-primary { color: #00d2dd !important; }
+
+    /* Extra top padding so the heading clears the fixed header */
+    .hero-cbct { padding-top: 7rem; }
+    .hero-cbct .container { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+    @media (min-width: 992px) { .hero-cbct { padding-top: 8rem; } }
+    .hero-cbct .hero-title { line-height: 1.2; overflow-wrap: break-word; }
+
+    header#header { background-color: var(--bs-dark) !important; box-shadow: none; }
+    .navbar-brand, .nav-link { color: white !important; }
+    .nav-link:hover { color: var(--bs-primary) !important; background-color: transparent !important; }
+    .navbar .nav-pills .nav-link:focus,
+    .navbar .nav-pills .nav-link:hover,
+    .navbar .nav-pills .nav-item:hover > .nav-link {
+      background-color: transparent !important;
+      color: var(--bs-primary) !important;
+    }
+    .nav-link.active,
+    .nav-pills .nav-link.active,
+    .navbar .nav-pills .nav-link.active {
+      color: var(--bs-primary) !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep logo + menu on a single row at lg+ */
+    @media (min-width: 992px) {
+      #header .navbar-nav-wrap { flex-wrap: nowrap !important; }
+      #header .navbar-collapse { flex-basis: auto !important; }
+      #header .navbar-brand-logo { max-width: 8rem; }
+      #header .navbar .nav-pills .nav-link,
+      #header .navbar-nav .nav-link { padding: 0.5rem 0.55rem !important; white-space: nowrap; }
+    }
+
+    .navbar-toggler { border-color: rgba(255,255,255,0.5); }
+    .navbar-toggler-default i, .navbar-toggler-toggled i { color: white !important; }
+
+    footer.bg-dark { background-color: var(--bs-dark) !important; }
+
+    .alert-soft-info { background-color: rgba(0, 157, 166, 0.1); color: var(--bs-primary); border-color: transparent; }
+    .alert-soft-success { background-color: rgba(25, 135, 84, 0.1); color: #198754; border-color: transparent; }
+    .alert-soft-danger  { background-color: rgba(220, 53, 69, 0.1);  color: #dc3545; border-color: transparent; }
+
+    /* Form section headings */
+    .form-section-title {
+      color: var(--bs-dark);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-section + .form-section { border-top: 1px solid #e7eaf3; padding-top: 1.5rem; margin-top: 1.5rem; }
+
+    /* Stronger, more visible field borders */
+    #cbct-form .form-control,
+    #cbct-form .form-select {
+      border: 1px solid #8c95a3;
+      background-color: #fff;
+    }
+    #cbct-form .form-control:hover,
+    #cbct-form .form-select:hover { border-color: #5f6673; }
+    #cbct-form .form-control:focus,
+    #cbct-form .form-select:focus {
+      border-color: var(--bs-primary);
+      box-shadow: 0 0 0 0.2rem rgba(0, 157, 166, 0.2);
+    }
+    #cbct-form fieldset.border { border-color: #8c95a3 !important; }
+    #cbct-form .form-check-input {
+      border: 1px solid #8c95a3;
+    }
+    #cbct-form .form-check-input:focus {
+      border-color: var(--bs-primary);
+      box-shadow: 0 0 0 0.2rem rgba(0, 157, 166, 0.2);
+    }
+    /* Make the native date picker indicator easier to see */
+    #cbct-form input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.9; }
+
+    /* Make invalid fields clearly indicated after a validation attempt */
+    .was-validated #cbct-form .form-control:invalid,
+    .was-validated #cbct-form .form-select:invalid,
+    .was-validated #cbct-form .form-check-input:invalid {
+      border-color: #dc3545;
+    }
+    .was-validated #cbct-form .form-check-input:invalid ~ .form-check-label { color: #dc3545; }
+  </style>
+</head>
+
+<body>
+  <!-- ========== HEADER ========== -->
+  <header id="header" class="navbar navbar-expand-lg navbar-dark navbar-end navbar-absolute-top navbar-show-hide"
+          data-hs-header-options='{ "fixMoment": 0, "fixEffect": "slide" }'>
+    <div class="container">
+      <nav class="js-mega-menu navbar-nav-wrap">
+        <a class="navbar-brand" href="./index.html" aria-label="Copson Street Dental Practice">
+          <img class="navbar-brand-logo" src="./assets/img/copson-logo.png" alt="Copson Street Dental Logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-default"><i class="bi-list"></i></span>
+          <span class="navbar-toggler-toggled"><i class="bi-x"></i></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <div class="navbar-absolute-top-scroller">
+            <ul class="navbar-nav nav-pills ms-auto">
+              <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="./the-team.html">The Team</a></li>
+              <li class="nav-item"><a class="nav-link" href="./treatments.html">Treatments</a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="cosmeticDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cosmetic Dentistry</a>
+                <ul class="dropdown-menu" aria-labelledby="cosmeticDropdown">
+                  <li><a class="dropdown-item" href="./dental-implants.html">Dental Implants</a></li>
+                  <li><a class="dropdown-item" href="./teeth-straightening.html">Teeth Straightening</a></li>
+                  <li><a class="dropdown-item" href="./teeth-whitening.html">Teeth Whitening</a></li>
+                  <li><a class="dropdown-item" href="./stain-removal.html">Stain Removal</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="./dental-care-plan.html">Dental Care Plan</a></li>
+              <li class="nav-item"><a class="nav-link" href="./gallery.html">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link active" href="./cbct-referral.html" aria-current="page">Radiology</a></li>
+              <li class="nav-item"><a class="nav-link" href="./contact-us.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- ========== END HEADER ========== -->
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="content" role="main">
+
+    <!-- Hero -->
+    <div class="overflow-hidden hero-section-dark hero-cbct">
+      <div class="container content-space-t-3 content-space-b-1">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 text-center">
+            <h1 class="display-5 mb-3 text-white hero-title" data-aos="fade-up">OPG &amp; CBCT Referral Form</h1>
+            <p class="fs-4 text-body mb-0" data-aos="fade-up" data-aos-delay="100">Secure referral form for dental professionals requesting an OPG or CBCT examination at Copson Street Dental Practice.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Hero -->
+
+    <!-- Form Section -->
+    <div class="container content-space-2">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+          <div id="info-panel" class="alert alert-soft-info mb-4" role="alert">
+            <h5 class="alert-heading"><i class="bi-shield-lock-fill me-2"></i>For dental professionals</h5>
+            <p class="mb-0">
+              Please complete all required fields. Submissions are sent securely to the practice imaging team.
+              Submission of a referral does not itself authorise exposure; the imaging provider must assess and justify the examination.
+            </p>
+          </div>
+
+          <!-- Success panel (hidden until a referral is sent). Does not auto-dismiss. -->
+          <div id="referral-success" class="card shadow-sm border-0 mb-4" style="display:none; background-color:#e8f6ee;" role="status" aria-live="polite">
+            <div class="card-body p-4 p-md-5 text-center">
+              <div class="mb-3" style="font-size:3rem; line-height:1; color:#198754;">
+                <i class="bi-check-circle-fill"></i>
+              </div>
+              <h2 class="h3 mb-3" style="color:#146c43;">Referral sent successfully</h2>
+              <p class="mb-2 fs-5" style="color:#146c43;">
+                Thank you. Your OPG / CBCT referral has been delivered securely to the Copson Street Dental imaging team at
+                <a href="mailto:radiology@copsondental.co.uk" class="fw-semibold">radiology@copsondental.co.uk</a>.
+              </p>
+              <p class="mb-4 text-body">
+                A confirmation of next steps will be sent to the email address you provided on the form. You can now close this page.
+              </p>
+              <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <button type="button" id="submitAnother" class="btn btn-primary btn-lg">
+                  <i class="bi-plus-circle me-1"></i> Submit another referral
+                </button>
+                <a href="./index.html" class="btn btn-outline-secondary btn-lg">
+                  <i class="bi-house-door me-1"></i> Back to home
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div id="form-card" class="card shadow-sm border-0" data-aos="fade-up">
+            <div class="card-body p-4 p-md-5">
+
+              <form id="cbct-form" action="https://copsondental.co.uk/send-cbct.php" method="POST" novalidate>
+                <input type="hidden" name="type" value="OPG & CBCT Referral">
+                <input type="hidden" name="_form_rendered_at" id="_form_rendered_at" value="">
+
+                <!-- Honeypot: hidden from users; bots fill it. Do not remove. -->
+                <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden;">
+                  <label for="website_url">Website (leave blank)</label>
+                  <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- Section 1: Referring dentist and practice -->
+                <section class="form-section">
+                  <h2 class="form-section-title">1. Referring dentist and practice</h2>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="referringDentist">Referring dentist *</label>
+                      <input type="text" class="form-control" id="referringDentist" name="Referring-Dentist" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="gdcNumber">GDC number *</label>
+                      <input type="text" class="form-control" id="gdcNumber" name="GDC-Number" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="practiceName">Practice name *</label>
+                      <input type="text" class="form-control" id="practiceName" name="Practice-Name" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="professionalEmail">Professional email *</label>
+                      <input type="email" class="form-control" id="professionalEmail" name="Professional-Email" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="practiceTelephone">Telephone *</label>
+                      <input type="tel" class="form-control" id="practiceTelephone" name="Practice-Telephone" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="practicePostcode">Practice postcode *</label>
+                      <input type="text" class="form-control" id="practicePostcode" name="Practice-Postcode" required>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="practiceAddress">Practice address *</label>
+                      <input type="text" class="form-control" id="practiceAddress" name="Practice-Address" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="dateOfReferral">Date of referral *</label>
+                      <input type="date" class="form-control" id="dateOfReferral" name="Date-Of-Referral" required>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Section 2: Patient details -->
+                <section class="form-section">
+                  <h2 class="form-section-title">2. Patient details</h2>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="patientName">Patient full name *</label>
+                      <input type="text" class="form-control" id="patientName" name="Patient-Full-Name" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="patientDob">Date of birth *</label>
+                      <input type="date" class="form-control" id="patientDob" name="Patient-DOB" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label d-block">Gender *</label>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Patient-Gender" id="genderM" value="Male" required>
+                        <label class="form-check-label" for="genderM">Male</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Patient-Gender" id="genderF" value="Female" required>
+                        <label class="form-check-label" for="genderF">Female</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Patient-Gender" id="genderO" value="Other" required>
+                        <label class="form-check-label" for="genderO">Other</label>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="patientTelephone">Patient telephone</label>
+                      <input type="tel" class="form-control" id="patientTelephone" name="Patient-Telephone">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="patientEmail">Patient email</label>
+                      <input type="email" class="form-control" id="patientEmail" name="Patient-Email">
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Section 3: Examination requested -->
+                <section class="form-section">
+                  <h2 class="form-section-title">3. Examination requested</h2>
+                  <fieldset class="border rounded p-3 mb-3">
+                    <legend class="form-label float-none w-auto px-2 fs-6 fw-semibold">Select examination *</legend>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="Examination-Type" id="examOPG" value="OPG (2D panoramic radiograph) - &pound;50" required>
+                      <label class="form-check-label" for="examOPG">OPG (2D panoramic radiograph) &mdash; <strong>&pound;50.00</strong></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="Examination-Type" id="examCBCT" value="CBCT (3D cone beam computed tomography)" required>
+                      <label class="form-check-label" for="examCBCT">CBCT (3D cone beam computed tomography)</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="border rounded p-3 mb-3" id="cbctFovGroup" hidden>
+                    <legend class="form-label float-none w-auto px-2 fs-6 fw-semibold">If CBCT selected, specify field of view / area of interest *</legend>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="CBCT-Field-Of-View" id="fovMaxilla" value="Maxilla Only - &pound;120">
+                      <label class="form-check-label" for="fovMaxilla">Maxilla only &mdash; <strong>&pound;120.00</strong></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="CBCT-Field-Of-View" id="fovMandible" value="Mandible Only - &pound;120">
+                      <label class="form-check-label" for="fovMandible">Mandible only &mdash; <strong>&pound;120.00</strong></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="CBCT-Field-Of-View" id="fovBoth" value="Both Jaws / Dual Arch - &pound;150">
+                      <label class="form-check-label" for="fovBoth">Both jaws / dual arch &mdash; <strong>&pound;150.00</strong></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="CBCT-Field-Of-View" id="fovSectional" value="Sectional / Quadrant - &pound;120">
+                      <label class="form-check-label" for="fovSectional">Sectional / quadrant &mdash; <strong>&pound;120.00</strong> <span class="text-muted">(specify teeth in &ldquo;Region of interest&rdquo; below)</span></label>
+                    </div>
+                  </fieldset>
+
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-label" for="regionOfInterest">Region / teeth of interest (FDI notation)</label>
+                      <input type="text" class="form-control" id="regionOfInterest" name="Region-Of-Interest">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="urgency">Urgency *</label>
+                      <select class="form-select" id="urgency" name="Urgency" required>
+                        <option value="">Please select</option>
+                        <option value="Routine">Routine</option>
+                        <option value="Soon">Soon</option>
+                        <option value="Urgent">Urgent</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="urgencyReason">If urgent, explain why</label>
+                      <input type="text" class="form-control" id="urgencyReason" name="Urgency-Reason">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label d-block">Is this scan required for dental implant guided surgery? *</label>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Implant-Guided-Surgery" id="igsNo" value="No" required>
+                        <label class="form-check-label" for="igsNo">No</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Implant-Guided-Surgery" id="igsYes" value="Yes" required>
+                        <label class="form-check-label" for="igsYes">Yes</label>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label d-block">Will the patient be wearing a stent? *</label>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Stent-Required" id="stentNo" value="No" required>
+                        <label class="form-check-label" for="stentNo">No</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="Stent-Required" id="stentYes" value="Yes" required>
+                        <label class="form-check-label" for="stentYes">Yes</label>
+                      </div>
+                    </div>
+
+                    <div class="col-12" id="stentOptionsGroup" hidden>
+                      <fieldset class="border rounded p-3">
+                        <legend class="form-label float-none w-auto px-2 fs-6 fw-semibold">Stent options *</legend>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="Stent-Option" id="stentMarked" value="Denture already marked">
+                          <label class="form-check-label" for="stentMarked">Denture already marked</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="Stent-Option" id="stentToMark" value="Denture to be marked by CT Dent">
+                          <label class="form-check-label" for="stentToMark">Denture to be marked by CT Dent</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="Stent-Option" id="stentSeparate" value="Separate Stent">
+                          <label class="form-check-label" for="stentSeparate">Separate Stent</label>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Section 4: Clinical indication and justification -->
+                <section class="form-section">
+                  <h2 class="form-section-title">4. Clinical indication and justification (required under IR(ME)R)</h2>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <fieldset class="border rounded p-3">
+                        <legend class="form-label float-none w-auto px-2 fs-6 fw-semibold">Justification for X-ray * <span class="fw-normal text-muted">(select all that apply)</span></legend>
+                        <div class="row g-2">
+                          <div class="col-sm-6 col-lg-4">
+                            <div class="form-check">
+                              <input class="form-check-input justification-check" type="checkbox" name="Justification-For-Xray[]" id="justImplants" value="Implants">
+                              <label class="form-check-label" for="justImplants">Implants</label>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 col-lg-4">
+                            <div class="form-check">
+                              <input class="form-check-input justification-check" type="checkbox" name="Justification-For-Xray[]" id="justImpacted" value="Impacted Teeth">
+                              <label class="form-check-label" for="justImpacted">Impacted Teeth</label>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 col-lg-4">
+                            <div class="form-check">
+                              <input class="form-check-input justification-check" type="checkbox" name="Justification-For-Xray[]" id="justOrthognathic" value="Orthognathic">
+                              <label class="form-check-label" for="justOrthognathic">Orthognathic</label>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 col-lg-4">
+                            <div class="form-check">
+                              <input class="form-check-input justification-check" type="checkbox" name="Justification-For-Xray[]" id="justEndodontics" value="Endodontics">
+                              <label class="form-check-label" for="justEndodontics">Endodontics</label>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 col-lg-4">
+                            <div class="form-check">
+                              <input class="form-check-input justification-check" type="checkbox" name="Justification-For-Xray[]" id="justOrthodontics" value="Orthodontics">
+                              <label class="form-check-label" for="justOrthodontics">Orthodontics</label>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 col-lg-4">
+                            <div class="form-check">
+                              <input class="form-check-input justification-check" type="checkbox" name="Justification-For-Xray[]" id="justOralPathology" value="Oral Pathology">
+                              <label class="form-check-label" for="justOralPathology">Oral Pathology</label>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="presentingSymptoms">Presenting symptoms and relevant clinical findings *</label>
+                      <textarea class="form-control" id="presentingSymptoms" name="Presenting-Symptoms" rows="3" required></textarea>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="clinicalQuestion">Specific clinical question the imaging should answer *</label>
+                      <textarea class="form-control" id="clinicalQuestion" name="Clinical-Question" rows="3" required></textarea>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Section 5: Additional patient information -->
+                <section class="form-section">
+                  <h2 class="form-section-title">5. Additional patient information</h2>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="pregnancyStatus">Pregnancy possibility, where relevant</label>
+                      <select class="form-select" id="pregnancyStatus" name="Pregnancy-Status">
+                        <option value="">Please select</option>
+                        <option value="Not applicable">Not applicable</option>
+                        <option value="No">No</option>
+                        <option value="Possibly">Possibly</option>
+                        <option value="Yes">Yes</option>
+                        <option value="Unknown">Unknown</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="supportNeeds">Communication, mobility or additional support needs</label>
+                      <input type="text" class="form-control" id="supportNeeds" name="Support-Needs">
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Section 6: Radiographic reporting and compliance -->
+                <section class="form-section">
+                  <h2 class="form-section-title">6. Radiographic reporting and compliance</h2>
+                  <label class="form-label fw-semibold">Please select the reporting arrangement for this scan *</label>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="Reporting-Preference" id="reportingRadiologist" value="Independent consultant radiologist report - &pound;50" required>
+                    <label class="form-check-label" for="reportingRadiologist">
+                      I request that an independent consultant radiologist provides a formal clinical report. <strong>&pound;50.00</strong>
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="Reporting-Preference" id="reportingSelf" value="Referring clinician will take full responsibility" required>
+                    <label class="form-check-label" for="reportingSelf">
+                      I will take full responsibility for clinically evaluating and creating a formal report for this scan.
+                    </label>
+                  </div>
+                </section>
+
+                <!-- Section 7: Delivery and payment -->
+                <section class="form-section">
+                  <h2 class="form-section-title">7. Delivery and payment</h2>
+                  <label class="form-label fw-semibold">Delivery *</label>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="radio" name="Delivery-Method" id="deliveryEmailLink" value="Secure Email Link (DICOM)" checked required>
+                    <label class="form-check-label" for="deliveryEmailLink">Secure email link (DICOM)</label>
+                  </div>
+                  <label class="form-label fw-semibold">Who will be responsible for payment for this examination? *</label>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="Payer" id="payerPatient" value="Patient" required>
+                    <label class="form-check-label" for="payerPatient">Patient</label>
+                  </div>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="radio" name="Payer" id="payerPractice" value="Referring dental practice" required>
+                    <label class="form-check-label" for="payerPractice">Referring dental practice</label>
+                  </div>
+
+                  <label class="form-label" for="billingReference">If the referring dental practice is paying, please provide the practice name and any billing/reference details</label>
+                  <input type="text" class="form-control" id="billingReference" name="Billing-Reference" placeholder="Practice name / billing reference">
+                  <p class="text-muted small mt-2 mb-0">
+                    Please ensure the payment arrangement has been discussed with the patient or referring practice, as appropriate. This selection records the requested payer; it does not take payment or confirm a booking.
+                  </p>
+                </section>
+
+                <!-- Section 8: Referrer declaration -->
+                <section class="form-section">
+                  <h2 class="form-section-title">8. Referrer declaration</h2>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="referrerDeclaration" name="Referrer-Declaration" value="Confirmed" required>
+                    <label class="form-check-label" for="referrerDeclaration">
+                      I confirm that I am appropriately trained and entitled to refer for this examination, that the clinical information supplied is accurate, and that relevant previous imaging has been considered. *
+                    </label>
+                  </div>
+                  <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                      <label class="form-label" for="referrerSignature">Typed signature (full name) *</label>
+                      <input type="text" class="form-control" id="referrerSignature" name="Referrer-Signature" required>
+                    </div>
+                  </div>
+                  <p class="text-muted small mt-2 mb-0">
+                    Submission of a referral does not itself authorise exposure. The imaging provider must assess the referral and ensure the examination is justified and optimised under applicable legislation and local procedures.
+                  </p>
+                </section>
+
+                <!-- Section 9: Privacy and submission -->
+                <section class="form-section">
+                  <h2 class="form-section-title">9. Privacy and submission</h2>
+                  <p class="text-muted small">
+                    Information submitted via this form is transmitted securely to the practice imaging team and used solely for the purpose of processing this referral. Please collect and submit only information needed for the referral.
+                  </p>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="privacyConsent" name="Privacy-Consent" value="Confirmed" required>
+                    <label class="form-check-label" for="privacyConsent">
+                      I have read the practice privacy notice and understand how the information in this referral will be handled. *
+                    </label>
+                  </div>
+                </section>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <button type="submit" class="btn btn-primary btn-lg">Submit referral</button>
+                  <button type="reset" class="btn btn-outline-secondary btn-lg">Clear form</button>
+                </div>
+
+                <div id="form-status" class="mt-3" aria-live="polite"></div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Form Section -->
+
+  </main>
+  <!-- ========== END MAIN CONTENT ========== -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-dark text-light">
+    <div class="container">
+      <div class="row align-items-center pt-8 pb-4">
+        <div class="col-md mb-5 mb-md-0">
+          <h2 class="fw-bold text-white mb-0">Copson Street<br><span class="text-primary">Dental Practice</span></h2>
+        </div>
+      </div>
+      <div class="border-bottom border-white-10">
+        <div class="row py-6">
+          <div class="col-6 col-sm-4 col-lg-4 mb-7 mb-lg-0">
+            <span class="text-cap text-white">Quick Links</span>
+            <ul class="list-unstyled list-py-1 mb-0">
+              <li><a class="link link-light link-light-75" href="./index.html">Home</a></li>
+              <li><a class="link link-light link-light-75" href="./the-team.html">The Team</a></li>
+              <li><a class="link link-light link-light-75" href="./gallery.html">Gallery</a></li>
+              <li><a class="link link-light link-light-75" href="./contact-us.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-4 mb-7 mb-lg-0">
+            <span class="text-cap text-white">Treatments</span>
+            <ul class="list-unstyled list-py-1 mb-0">
+              <li><a class="link link-light link-light-75" href="./dental-implants.html">Dental Implants</a></li>
+              <li><a class="link link-light link-light-75" href="./teeth-whitening.html">Teeth Whitening</a></li>
+              <li><a class="link link-light link-light-75" href="./stain-removal.html">Stain Removal</a></li>
+              <li><a class="link link-light link-light-75" href="./treatments.html">Price List</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-4 mb-7 mb-sm-0">
+            <span class="text-cap text-white">Contact</span>
+            <ul class="list-unstyled list-py-1 mb-0">
+              <li><a class="link link-light link-light-75" target="_blank" href="http://maps.google.com/?q=M20 3HE"><i class="bi-geo-alt-fill me-2 text-primary"></i> Copson Street Dental Practice, 2A Copson Street, Withington, Manchester, M20 3HE</a></li>
+              <li><a class="link link-light link-light-75" href="tel:01614349129"><i class="bi-telephone-fill me-2 text-primary"></i> 0161 4349129</a></li>
+              <li class="mt-2">
+                <a class=" btn-sm btn-outline-light" href="https://www.facebook.com/profile.php?id=100063707006872" target="_blank"><i class="fa-brands fa-facebook me-2"></i> </a>
+                <a class=" btn-sm btn-outline-light" href="https://www.instagram.com/copson_dental/" target="_blank"><i class="fa-brands fa-instagram me-2"></i> </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS Global Compulsory  -->
+  <script src="./assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/vendor/hs-header/dist/hs-header.min.js"></script>
+  <script src="./assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.js"></script>
+
+  <!-- AOS (Animate on Scroll) JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- JS Unify -->
+  <script src="./assets/js/theme.min.js"></script>
+
+  <!-- JS Plugins Init. -->
+  <script>
+    (function() {
+      new HSHeader('#header').init();
+      new HSMegaMenu('.js-mega-menu', { desktop: { position: 'left' } });
+      AOS.init({ duration: 800, once: true });
+
+      var form        = document.getElementById('cbct-form');
+      var status      = document.getElementById('form-status');
+      var formCard    = document.getElementById('form-card');
+      var infoPanel   = document.getElementById('info-panel');
+      var successPanel = document.getElementById('referral-success');
+      var submitAnother = document.getElementById('submitAnother');
+      if (!form) return;
+
+      // Pin the form action to the current page's own host over HTTPS. This
+      // guarantees same-origin (no CORS) and no scheme redirect (no POST->GET
+      // demotion) regardless of whether the visitor landed on www/non-www/http.
+      try {
+        if (window.location && window.location.host) {
+          form.action = 'https://' + window.location.host + '/send-cbct.php';
+        }
+      } catch (e) { /* no-op */ }
+
+      function showAlert(kind, html) {
+        status.innerHTML = '<div class="alert alert-soft-' + kind + '" role="alert">' + html + '</div>';
+      }
+
+      function showSuccessPanel() {
+        if (formCard)     formCard.style.display = 'none';
+        if (infoPanel)    infoPanel.style.display = 'none';
+        if (successPanel) successPanel.style.display = '';
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+
+      function restoreFormPanel() {
+        if (successPanel) successPanel.style.display = 'none';
+        if (infoPanel)    infoPanel.style.display = '';
+        if (formCard)     formCard.style.display = '';
+        status.innerHTML = '';
+        form.reset();
+        form.classList.remove('was-validated');
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+
+      if (submitAnother) {
+        submitAnother.addEventListener('click', restoreFormPanel);
+      }
+
+      // Stamp the time the form was rendered, used by the server to reject
+      // sub-3-second bot submissions.
+      try {
+        var stamp = document.getElementById('_form_rendered_at');
+        if (stamp) stamp.value = String(Date.now());
+      } catch (e) { /* no-op */ }
+
+      // Prefill today's date in the Date of referral field
+      try {
+        var today = new Date();
+        var yyyy  = today.getFullYear();
+        var mm    = String(today.getMonth() + 1).padStart(2, '0');
+        var dd    = String(today.getDate()).padStart(2, '0');
+        var dor   = document.getElementById('dateOfReferral');
+        if (dor && !dor.value) dor.value = yyyy + '-' + mm + '-' + dd;
+      } catch (e) { /* no-op */ }
+
+      // Open the native calendar when a date field is focused or clicked
+      form.querySelectorAll('input[type="date"]').forEach(function(el) {
+        function openPicker() {
+          if (typeof el.showPicker === 'function') {
+            try { el.showPicker(); } catch (e) { /* ignore */ }
+          }
+        }
+        el.addEventListener('focus', openPicker);
+        el.addEventListener('click', openPicker);
+      });
+
+      // Show/hide the CBCT field-of-view group based on examination selection
+      var fovGroup  = document.getElementById('cbctFovGroup');
+      var fovRadios = form.querySelectorAll('input[name="CBCT-Field-Of-View"]');
+      function syncFovVisibility() {
+        var checked = form.querySelector('input[name="Examination-Type"]:checked');
+        var isCbct  = !!(checked && /^CBCT/.test(checked.value));
+        if (fovGroup) fovGroup.hidden = !isCbct;
+        fovRadios.forEach(function(r) {
+          r.required = isCbct;
+          if (!isCbct) r.checked = false;
+        });
+      }
+      form.querySelectorAll('input[name="Examination-Type"]').forEach(function(r) {
+        r.addEventListener('change', syncFovVisibility);
+      });
+      syncFovVisibility();
+
+      // Show/hide Stent options based on Stent-Required = Yes
+      var stentGroup  = document.getElementById('stentOptionsGroup');
+      var stentRadios = form.querySelectorAll('input[name="Stent-Option"]');
+      function syncStentVisibility() {
+        var checked = form.querySelector('input[name="Stent-Required"]:checked');
+        var isYes   = !!(checked && checked.value === 'Yes');
+        if (stentGroup) stentGroup.hidden = !isYes;
+        stentRadios.forEach(function(r) {
+          r.required = isYes;
+          if (!isYes) r.checked = false;
+        });
+      }
+      form.querySelectorAll('input[name="Stent-Required"]').forEach(function(r) {
+        r.addEventListener('change', syncStentVisibility);
+      });
+      syncStentVisibility();
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        status.innerHTML = '';
+
+        // Native + custom validation
+        form.classList.add('was-validated');
+
+        if (!form.checkValidity()) {
+          showAlert('danger', 'Please complete all required fields marked with *.');
+          var firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid && typeof firstInvalid.focus === 'function') {
+            firstInvalid.focus({ preventScroll: false });
+            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        // Extra validation: professional email format
+        var profEmail = form.querySelector('input[name="Professional-Email"]');
+        var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (profEmail && !emailRe.test(profEmail.value)) {
+          showAlert('danger', 'Please enter a valid professional email address.');
+          profEmail.focus();
+          return;
+        }
+
+        // Patient email is optional, but if provided must be a valid format
+        var patientEmail = form.querySelector('input[name="Patient-Email"]');
+        if (patientEmail && patientEmail.value.trim() !== '' && !emailRe.test(patientEmail.value.trim())) {
+          showAlert('danger', 'Please enter a valid patient email address, or leave the field blank.');
+          patientEmail.focus();
+          return;
+        }
+
+        // Justification for X-ray — at least one checkbox must be selected
+        var justChecks = form.querySelectorAll('input[name="Justification-For-Xray[]"]');
+        var anyChecked = Array.prototype.some.call(justChecks, function(c) { return c.checked; });
+        if (justChecks.length > 0 && !anyChecked) {
+          showAlert('danger', 'Please select at least one justification for the X-ray.');
+          if (justChecks[0] && typeof justChecks[0].focus === 'function') {
+            justChecks[0].focus();
+            justChecks[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        // Extra validation: if urgency is "Urgent", require a reason
+        var urgency       = form.querySelector('select[name="Urgency"]');
+        var urgencyReason = form.querySelector('input[name="Urgency-Reason"]');
+        if (urgency && urgency.value === 'Urgent' && urgencyReason && !urgencyReason.value.trim()) {
+          showAlert('danger', 'Please briefly explain why this referral is urgent.');
+          urgencyReason.focus();
+          return;
+        }
+
+        // Extra validation: if payer is referring practice, request billing reference
+        var payer   = form.querySelector('input[name="Payer"]:checked');
+        var billing = form.querySelector('input[name="Billing-Reference"]');
+        if (payer && payer.value === 'Referring dental practice' && billing && !billing.value.trim()) {
+          showAlert('danger', 'Please provide the practice name or a billing reference when the referring practice is paying.');
+          billing.focus();
+          return;
+        }
+
+        var data         = new FormData(form);
+        var action       = form.action;
+        var submitButton = form.querySelector('button[type="submit"]');
+
+        showAlert('info', '<i class="bi-hourglass-split me-2"></i>Sending referral&hellip;');
+        if (submitButton) submitButton.disabled = true;
+
+        fetch(action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        }).then(function(response) {
+          if (response.ok) {
+            status.innerHTML = '';
+            showSuccessPanel();
+          } else {
+            response.json().then(function(data) {
+              if (data && Object.prototype.hasOwnProperty.call(data, 'errors')) {
+                var msg = data.errors.map(function(err){ return err.message; }).join(', ');
+                showAlert('danger', '<i class="bi-exclamation-triangle-fill me-2"></i>' + msg);
+              } else {
+                showAlert('danger', '<i class="bi-exclamation-triangle-fill me-2"></i>Sorry, there was a problem submitting your referral. Please try again or call us on 0161 434 9129.');
+              }
+            }).catch(function() {
+              showAlert('danger', '<i class="bi-exclamation-triangle-fill me-2"></i>Sorry, there was a problem submitting your referral. Please try again or call us on 0161 434 9129.');
+            });
+          }
+        }).catch(function() {
+          showAlert('danger', '<i class="bi-wifi-off me-2"></i>Network error. Please check your connection and try again.');
+        }).finally(function() {
+          if (submitButton) submitButton.disabled = false;
+        });
+      });
+
+      // Clear status + validation state when the user resets the form
+      form.addEventListener('reset', function() {
+        status.innerHTML = '';
+        form.classList.remove('was-validated');
+      });
+    })();
+  </script>
+</body>
+</html>

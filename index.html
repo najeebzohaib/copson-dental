@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- Required Meta Tags Always Come First -->
@@ -53,8 +53,29 @@
         box-shadow: none; 
     }
     .navbar-brand, .nav-link { color: white !important; }
-    .nav-link:hover { color: var(--bs-primary) !important; }
-    .nav-link.active { color: var(--bs-primary) !important; }
+    .nav-link:hover { color: var(--bs-primary) !important; background-color: transparent !important; }
+    .navbar .nav-pills .nav-link:focus,
+    .navbar .nav-pills .nav-link:hover,
+    .navbar .nav-pills .nav-item:hover > .nav-link {
+      background-color: transparent !important;
+      color: var(--bs-primary) !important;
+    }
+    .nav-link.active,
+    .nav-pills .nav-link.active,
+    .navbar .nav-pills .nav-link.active {
+      color: var(--bs-primary) !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep logo + menu on a single row at lg+ */
+    @media (min-width: 992px) {
+      #header .navbar-nav-wrap { flex-wrap: nowrap !important; }
+      #header .navbar-collapse { flex-basis: auto !important; }
+      #header .navbar-brand-logo { max-width: 8rem; }
+      #header .navbar .nav-pills .nav-link,
+      #header .navbar-nav .nav-link { padding: 0.5rem 0.55rem !important; white-space: nowrap; }
+    }
 
     /* Navbar Toggler White */
     .navbar-toggler { border-color: rgba(255,255,255,0.5); }
@@ -128,6 +149,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="./gallery.html">Gallery</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./cbct-referral.html">Radiology</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="./contact-us.html" >Contact Us</a>
@@ -240,11 +264,11 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Monday</th><td class="table-text-center">9am – 1pm</td><td class="table-text-center">2pm – 5pm</td></tr>
-                <tr><th scope="row">Tuesday</th><td class="table-text-center">9am – 1pm</td><td class="table-text-center">2pm – 5pm</td></tr>
-                <tr><th scope="row">Wednesday</th><td class="table-text-center">9am – 1pm</td><td class="table-text-center">2pm – 5pm</td></tr>
-                <tr><th scope="row">Thursday</th><td class="table-text-center">9am – 1pm</td><td class="table-text-center">2pm – 5pm</td></tr>
-                <tr><th scope="row">Friday</th><td class="table-text-center">9am – 1pm</td><td class="table-text-center">2pm – 5pm</td></tr>
+                <tr><th scope="row">Monday</th><td class="table-text-center">9am â€“ 1pm</td><td class="table-text-center">2pm â€“ 5pm</td></tr>
+                <tr><th scope="row">Tuesday</th><td class="table-text-center">9am â€“ 1pm</td><td class="table-text-center">2pm â€“ 5pm</td></tr>
+                <tr><th scope="row">Wednesday</th><td class="table-text-center">9am â€“ 1pm</td><td class="table-text-center">2pm â€“ 5pm</td></tr>
+                <tr><th scope="row">Thursday</th><td class="table-text-center">9am â€“ 1pm</td><td class="table-text-center">2pm â€“ 5pm</td></tr>
+                <tr><th scope="row">Friday</th><td class="table-text-center">9am â€“ 1pm</td><td class="table-text-center">2pm â€“ 5pm</td></tr>
                 <tr><th scope="row">Saturday</th><td class="table-text-center">Closed</td><td class="table-text-center">Closed</td></tr>
                 <tr><th scope="row">Sunday</th><td class="table-text-center">Closed</td><td class="table-text-center">Closed</td></tr>
               </tbody>
