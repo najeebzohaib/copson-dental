@@ -1,0 +1,6 @@
+<?php
+// Secret key for /cron-ssl-check.php (the IONOS cron job URL passes it as ?key=).
+// Copy to _cbct/cron-key.php and replace with a random string of 32+ characters,
+// e.g. from: python -c "import secrets; print(secrets.token_hex(24))"
+// NEVER commit the real file.
+return 'REPLACE_WITH_A_LONG_RANDOM_KEY';

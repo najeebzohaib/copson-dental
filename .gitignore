@@ -5,6 +5,13 @@ _cbct/config.php
 _cbct/rate-limit.json
 _cbct/logs/
 
+# Runtime state written by _cbct/ssl-check.php
+_cbct/ssl-check-state.json
+_cbct/cron-last-run.txt
+
+# Secret key for cron-ssl-check.php — never commit, only the .example
+_cbct/cron-key.php
+
 # Bundled PHPMailer — downloaded during deploy, not kept in source control
 _cbct/PHPMailer/
 

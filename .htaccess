@@ -9,6 +9,9 @@
 # the server-side method guard would then reject them.
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Exception: the SSL monitor's cron URL must keep working over plain http,
+    # or it would fail at the very moment the certificate is broken.
+    RewriteCond %{REQUEST_URI} !^/cron-ssl-check\.php$
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=308,L]
